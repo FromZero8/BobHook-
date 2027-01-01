@@ -599,6 +599,14 @@ NAMESPACE_BEGIN(Vars)
 			CVar(SwayInterp, VA_LIST("Sway interp", "Viewmodel sway interp"), 0.f, VISUAL | SLIDER_MIN | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 		NAMESPACE_END(Viewmodel)
 
+		NAMESPACE_BEGIN(Skinchanger)
+			CVar(Enabled, "Skin changer", false, VISUAL);
+			CVar(PaintKitId, "Paint kit ID (0 = off)", 0, VISUAL | SLIDER_MIN, 0, 9999);
+			CVar(Festivized, "Festivized", false, VISUAL);
+			CVar(Australium, "Australium", false, VISUAL);
+			CVar(UnusualEffectId, "Unusual effect ID (0 = off)", 0, VISUAL | SLIDER_MIN, 0, 9999);
+		NAMESPACE_END(Skinchanger)
+
 		NAMESPACE_BEGIN(World)
 			CVarEnum(Modulations, "Modulations", 0b00000, VISUAL | DROPDOWN_MULTI, nullptr,
 				VA_LIST("World", "Sky", "Prop", "Particle", "Fog"),
