@@ -59,6 +59,7 @@ void CRender::LoadColors()
 	colors[ImGuiCol_Button] = {};
 	colors[ImGuiCol_ButtonHovered] = {};
 	colors[ImGuiCol_ButtonActive] = {};
+	colors[ImGuiCol_CheckMark] = Accent;
 	colors[ImGuiCol_FrameBg] = Background1p5;
 	colors[ImGuiCol_FrameBgHovered] = Background1p5L;
 	colors[ImGuiCol_FrameBgActive] = Background1p5;
@@ -67,11 +68,20 @@ void CRender::LoadColors()
 	colors[ImGuiCol_HeaderActive] = Background1p5;
 	colors[ImGuiCol_ModalWindowDimBg] = { Background0.Value.x, Background0.Value.y, Background0.Value.z, 0.4f };
 	colors[ImGuiCol_PopupBg] = Background1p5L;
+	colors[ImGuiCol_ScrollbarGrab] = Background2;
+	colors[ImGuiCol_ScrollbarGrabHovered] = Inactive;
+	colors[ImGuiCol_ScrollbarGrabActive] = Accent;
+	colors[ImGuiCol_Separator] = Background2;
+	colors[ImGuiCol_SeparatorHovered] = Accent;
+	colors[ImGuiCol_SeparatorActive] = Accent;
 	colors[ImGuiCol_ResizeGrip] = {};
 	colors[ImGuiCol_ResizeGripActive] = {};
 	colors[ImGuiCol_ResizeGripHovered] = {};
 	colors[ImGuiCol_ScrollbarBg] = {};
+	colors[ImGuiCol_SliderGrab] = Accent;
+	colors[ImGuiCol_SliderGrabActive] = Accent;
 	colors[ImGuiCol_Text] = Active;
+	colors[ImGuiCol_TextDisabled] = Inactive;
 	colors[ImGuiCol_WindowBg] = {};
 }
 

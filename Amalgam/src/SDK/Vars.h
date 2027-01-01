@@ -192,10 +192,10 @@ NAMESPACE_BEGIN(Vars)
 		CVar(CheapText, "Cheap text", false, NOBIND);
 
 		NAMESPACE_BEGIN(Theme)
-			CVar(Accent, "Accent color", Color_t(175, 150, 255, 255), VISUAL);
-			CVar(Background, "Background color", Color_t(0, 0, 0, 250), VISUAL);
-			CVar(Active, "Active color", Color_t(255, 255, 255, 255), VISUAL);
-			CVar(Inactive, "Inactive color", Color_t(150, 150, 150, 255), VISUAL);
+			CVar(Accent, "Accent color", Color_t(145, 115, 225, 255), VISUAL);
+			CVar(Background, "Background color", Color_t(250, 250, 252, 255), VISUAL);
+			CVar(Active, "Active color", Color_t(40, 41, 48, 255), VISUAL);
+			CVar(Inactive, "Inactive color", Color_t(135, 137, 145, 255), VISUAL);
 		NAMESPACE_END(Theme)
 	NAMESPACE_END(Menu)
 
