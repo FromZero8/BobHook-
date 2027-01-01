@@ -8,6 +8,7 @@
 #include <ImGui/imgui_internal.h>
 #include <ImGui/imgui_stdlib.h>
 #include <numeric>
+#include <unordered_map>
 
 Enum(FTabs, None = 0, Horizontal = 0, Vertical = 1 << 0, HorizontalIcons = 0, VerticalIcons = 1 << 1, AlignCenter = 0, AlignLeft = 1 << 2, AlignRight = 1 << 3, AlignTop = 1 << 4, AlignBottom = 1 << 5, AlignForward = 0, AlignReverse = 1 << 6, BarLeft = 1 << 7, BarRight = 1 << 8, BarTop = 1 << 9, BarBottom = 1 << 10, Fit = 1 << 11);
 Enum(FText, None = 0, Middle = 1 << 0, Right = 1 << 1, SameLine = 1 << 2);
@@ -840,6 +841,8 @@ namespace ImGui
 		int iBar = iFlags & FTabsEnum::BarLeft ? 1 : iFlags & FTabsEnum::BarRight ? 2 : iFlags & FTabsEnum::BarTop ? 3 : iFlags & FTabsEnum::BarBottom ? 4 : bVertical ? 2 : 4;
 
 		ImVec2 vOffset = vPos;
+		ImVec2 vIndicatorMin, vIndicatorMax;
+		bool bHasIndicator = false;
 		for (size_t i = bReverse ? vEntries.size() - 1 : 0; i < vEntries.size(); (bReverse ? i-- : i++))
 		{
 			for (size_t j = bReverse ? vEntries[i].size() - 1 : 0; j < vEntries[i].size(); (bReverse ? j-- : j++))
@@ -901,32 +904,24 @@ namespace ImGui
 					switch (iBar)
 					{
 					case 1: // left
-						pDrawList->AddRectFilled(
-							vDrawPos + vCurBarOffset + ImVec2(0, flBarSizeMod),
-							vDrawPos + vCurBarOffset + ImVec2(H::Draw.Scale(flBarThickness), vNewSize.y - flBarSizeMod),
-							F::Render.Accent
-						);
+						vIndicatorMin = vDrawPos + vCurBarOffset + ImVec2(0, flBarSizeMod);
+						vIndicatorMax = vDrawPos + vCurBarOffset + ImVec2(H::Draw.Scale(flBarThickness), vNewSize.y - flBarSizeMod);
+						bHasIndicator = true;
 						break;
 					case 2: // right
-						pDrawList->AddRectFilled(
-							vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - H::Draw.Scale(flBarThickness), flBarSizeMod),
-							vDrawPos + vCurBarOffset + ImVec2(vNewSize.x, vNewSize.y - flBarSizeMod),
-							F::Render.Accent
-						);
+						vIndicatorMin = vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - H::Draw.Scale(flBarThickness), flBarSizeMod);
+						vIndicatorMax = vDrawPos + vCurBarOffset + ImVec2(vNewSize.x, vNewSize.y - flBarSizeMod);
+						bHasIndicator = true;
 						break;
 					case 3: // top
-						pDrawList->AddRectFilled(
-							vDrawPos + vCurBarOffset + ImVec2(flBarSizeMod, 0),
-							vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - flBarSizeMod, H::Draw.Scale(flBarThickness)),
-							F::Render.Accent
-						);
+						vIndicatorMin = vDrawPos + vCurBarOffset + ImVec2(flBarSizeMod, 0);
+						vIndicatorMax = vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - flBarSizeMod, H::Draw.Scale(flBarThickness));
+						bHasIndicator = true;
 						break;
 					case 4: // bottom
-						pDrawList->AddRectFilled(
-							vDrawPos + vCurBarOffset + ImVec2(flBarSizeMod, vNewSize.y - H::Draw.Scale(flBarThickness)),
-							vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - flBarSizeMod, vNewSize.y),
-							F::Render.Accent
-						);
+						vIndicatorMin = vDrawPos + vCurBarOffset + ImVec2(flBarSizeMod, vNewSize.y - H::Draw.Scale(flBarThickness));
+						vIndicatorMax = vDrawPos + vCurBarOffset + ImVec2(vNewSize.x - flBarSizeMod, vNewSize.y);
+						bHasIndicator = true;
 						break;
 					}
 				}
@@ -1048,6 +1043,24 @@ namespace ImGui
 						vOffset.y += vNewSize.y;
 				}
 			}
+		}
+
+		if (bHasIndicator)
+		{
+			static std::unordered_map<ImGuiID, ImVec4> mAnimatedIndicators;
+			ImGuiID iGroupID = GetID("##FTabsIndicator");
+			auto [itIndicator, bInserted] = mAnimatedIndicators.try_emplace(iGroupID,
+				ImVec4(vIndicatorMin.x, vIndicatorMin.y, vIndicatorMax.x, vIndicatorMax.y));
+			ImVec4& vAnimated = itIndicator->second;
+			if (!bInserted)
+			{
+				float flAnimation = ImClamp(GetIO().DeltaTime * 14.f, 0.f, 1.f);
+				vAnimated.x += (vIndicatorMin.x - vAnimated.x) * flAnimation;
+				vAnimated.y += (vIndicatorMin.y - vAnimated.y) * flAnimation;
+				vAnimated.z += (vIndicatorMax.x - vAnimated.z) * flAnimation;
+				vAnimated.w += (vIndicatorMax.y - vAnimated.w) * flAnimation;
+			}
+			pDrawList->AddRectFilled({ vAnimated.x, vAnimated.y }, { vAnimated.z, vAnimated.w }, F::Render.Accent);
 		}
 
 		return bChanged;
