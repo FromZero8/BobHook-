@@ -46,11 +46,11 @@ void CRender::LoadColors()
 
 	Accent = ColorByteToFloat(Vars::Menu::Theme::Accent.Value);
 	Background0 = ColorByteToFloat(Vars::Menu::Theme::Background.Value);
-	Background0p5 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 127, 127, 127 }, 0.5f / 9, LerpEnum::NoAlpha));
-	Background1 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 127, 127, 127 }, 1.f / 9, LerpEnum::NoAlpha));
-	Background1p5 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 127, 127, 127 }, 1.5f / 9, LerpEnum::NoAlpha));
+	Background0p5 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 232, 232, 232 }, 0.5f / 9, LerpEnum::NoAlpha));
+	Background1 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 232, 232, 232 }, 1.f / 9, LerpEnum::NoAlpha));
+	Background1p5 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 232, 232, 232 }, 1.5f / 9, LerpEnum::NoAlpha));
 	Background1p5L = { Background1p5.Value.x * 1.1f, Background1p5.Value.y * 1.1f, Background1p5.Value.z * 1.1f, Background1p5.Value.w };
-	Background2 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 127, 127, 127 }, 2.f / 9, LerpEnum::NoAlpha));
+	Background2 = ColorByteToFloat(Vars::Menu::Theme::Background.Value.Lerp({ 232, 232, 232 }, 2.f / 9, LerpEnum::NoAlpha));
 	Inactive = ColorByteToFloat(Vars::Menu::Theme::Inactive.Value);
 	Active = ColorByteToFloat(Vars::Menu::Theme::Active.Value);
 
