@@ -1164,18 +1164,6 @@ void CMenu::MenuVisuals(int iTab)
 					FToggle(Vars::Visuals::Effects::DrawIconsThroughWalls);
 					FToggle(Vars::Visuals::Effects::DrawDamageNumbersThroughWalls);
 				} EndSection();
-				if (Section("Skin changer"))
-				{
-					FToggle(Vars::Visuals::Skinchanger::Enabled);
-					PushTransparent(!Vars::Visuals::Skinchanger::Enabled.Value);
-					{
-						FSlider(Vars::Visuals::Skinchanger::PaintKitId);
-						FToggle(Vars::Visuals::Skinchanger::Festivized, FToggleEnum::Left);
-						FToggle(Vars::Visuals::Skinchanger::Australium, FToggleEnum::Right);
-						FSlider(Vars::Visuals::Skinchanger::UnusualEffectId);
-					}
-					PopTransparent();
-				} EndSection();
 			}
 			/* Column 2 */
 			TableNextColumn();
