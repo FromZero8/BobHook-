@@ -192,8 +192,8 @@ NAMESPACE_BEGIN(Vars)
 		CVar(CheapText, "Cheap text", false, NOBIND);
 
 		NAMESPACE_BEGIN(Theme)
-			CVar(Accent, "Accent color", Color_t(145, 115, 225, 255), VISUAL);
-			CVar(Background, "Background color", Color_t(250, 250, 252, 255), VISUAL);
+			CVar(Accent, "Accent color", Color_t(49, 108, 222, 255), VISUAL);
+			CVar(Background, "Background color", Color_t(255, 255, 255, 255), VISUAL);
 			CVar(Active, "Active color", Color_t(40, 41, 48, 255), VISUAL);
 			CVar(Inactive, "Inactive color", Color_t(135, 137, 145, 255), VISUAL);
 		NAMESPACE_END(Theme)
@@ -598,14 +598,6 @@ NAMESPACE_BEGIN(Vars)
 			CVar(SwayScale, VA_LIST("Sway scale", "Viewmodel sway scale"), 0.f, VISUAL | SLIDER_MIN | SLIDER_PRECISION, 0.f, 5.f, 0.5f);
 			CVar(SwayInterp, VA_LIST("Sway interp", "Viewmodel sway interp"), 0.f, VISUAL | SLIDER_MIN | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 		NAMESPACE_END(Viewmodel)
-
-		NAMESPACE_BEGIN(Skinchanger)
-			CVar(Enabled, "Skin changer", false, VISUAL);
-			CVar(PaintKitId, "Paint kit ID (0 = off)", 0, VISUAL | SLIDER_MIN, 0, 9999);
-			CVar(Festivized, "Festivized", false, VISUAL);
-			CVar(Australium, "Australium", false, VISUAL);
-			CVar(UnusualEffectId, "Unusual effect ID (0 = off)", 0, VISUAL | SLIDER_MIN, 0, 9999);
-		NAMESPACE_END(Skinchanger)
 
 		NAMESPACE_BEGIN(World)
 			CVarEnum(Modulations, "Modulations", 0b00000, VISUAL | DROPDOWN_MULTI, nullptr,
